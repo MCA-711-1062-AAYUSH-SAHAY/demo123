@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Install:
+    cp com.user.remotecontrolserver.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.user.remotecontrolserver.plist
+
+  Uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.user.remotecontrolserver.plist
+    rm ~/Library/LaunchAgents/com.user.remotecontrolserver.plist
+
+  Edit the two paths below first:
+    - /usr/bin/java                -> output of `which java`
+    - /Users/you/RemoteControlServer/out -> the "out" folder from build.sh
+
+  Note: macOS will ask you to grant "Accessibility" permission to java
+  (System Settings -> Privacy & Security -> Accessibility) the first time
+  Robot tries to move the mouse/keyboard - this is required, approve it.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.remotecontrolserver</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/java</string>
+        <string>-cp</string>
+        <string>/Users/you/RemoteControlServer/out</string>
+        <string>com.remote.server.Server</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/remote-control-server.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/remote-control-server.err</string>
+</dict>
+</plist>

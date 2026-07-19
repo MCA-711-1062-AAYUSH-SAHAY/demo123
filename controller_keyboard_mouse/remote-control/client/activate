@@ -1,0 +1,14 @@
+#!/bin/sh
+# ./activate
+# Builds the client (first run only) and starts it.
+# Usage (in Termux):
+#   pkg install openjdk-21      (one-time, any recent JDK works)
+#   cd controller_keyboard_mouse/client
+#   ./activate
+set -e
+cd "$(dirname "$0")"
+if [ ! -d out ]; then
+  echo "First run - compiling..."
+  ./build.sh
+fi
+exec java -cp out com.remote.client.Client

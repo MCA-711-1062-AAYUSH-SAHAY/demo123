@@ -1,0 +1,24 @@
+[Unit]
+# Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp remote-control-server.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now remote-control-server.service
+#
+# Make it start even before you log in via SSH/console (graphical login still
+# needed for Robot to control a real desktop session):
+#   loginctl enable-linger $USER
+#
+# Edit ExecStart's path below to point at the "out" folder from build.sh.
+# Robot needs an active X11/Wayland session (DISPLAY env var) - this works
+# automatically for a normal desktop login; for Wayland you may need
+# `xhost`/portal permissions depending on your distro.
+Description=Remote Control Server (mouse/keyboard over LAN)
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/java -cp /home/you/RemoteControlServer/out com.remote.server.Server
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
